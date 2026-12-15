@@ -147,8 +147,28 @@
                         </div>
                     </div>
                     <div class="hero-visual" data-aos="zoom-in" data-aos-delay="600">
-                        <div class="profile-glow-ring">
-                            <img src="profilee.jpg" alt="Romany Maged Profile" class="profile-image">
+                        <div class="lanyard-stage" id="hero-lanyard">
+                            <svg class="lanyard-ribbon" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="satin-ribbon" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0" stop-color="#0877a8"/>
+                                        <stop offset=".48" stop-color="#55d8f5"/>
+                                        <stop offset="1" stop-color="#07527e"/>
+                                    </linearGradient>
+                                </defs>
+                                <path class="lanyard-ribbon-shadow"></path>
+                                <path class="lanyard-ribbon-main"></path>
+                            </svg>
+                            <div class="lanyard-anchor" aria-hidden="true"></div>
+                            <div class="lanyard-badge" id="draggable-profile" role="img" aria-label="Draggable profile photo card. Drag to move the card and ribbon." tabindex="0">
+                                <div class="lanyard-clip" aria-hidden="true"></div>
+                                <div class="lanyard-card-inner">
+                                    <img src="profilee.jpg" alt="Romany Maged Profile" class="profile-image" draggable="false">
+                                    <span class="lanyard-card-name">ROMANY MAGED</span>
+                                    <span class="lanyard-card-role">CREATIVE • TECH</span>
+                                </div>
+                                <span class="lanyard-drag-hint" aria-hidden="true"><i class="fas fa-arrows-up-down-left-right"></i> DRAG ME</span>
+                            </div>
                         </div>
                     </div>
                 </div>
