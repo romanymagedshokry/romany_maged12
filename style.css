@@ -20,7 +20,7 @@
     --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 
     /* Typography */
-    --font-sans: 'DM Sans', sans-serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     --font-mono: 'IBM Plex Mono', monospace;
 
     /* Transitions */
