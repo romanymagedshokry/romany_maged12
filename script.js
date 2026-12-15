@@ -366,37 +366,42 @@ function initAnimations() {
 })();
 
 
-// About timeline: the line fills as the section enters the viewport,
-// and each numbered point lights up when it reaches the reading position.
+// Reference-style About timeline: fill the vertical rail between numbered markers.
 (() => {
     const timeline = document.querySelector('.about-timeline');
     if (!timeline) return;
     const steps = Array.from(timeline.querySelectorAll('.about-step'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let ticking = false;
     const updateTimeline = () => {
-        const rect = timeline.getBoundingClientRect();
-        const marker = window.innerHeight * 0.56;
-        const progress = Math.max(0, Math.min(1, (marker - rect.top) / rect.height));
-        timeline.style.setProperty('--timeline-progress', (progress * 100) + '%');
-        let activeIndex = -1;
-        steps.forEach((step, index) => {
-            const stepRect = step.getBoundingClientRect();
-            const center = stepRect.top + Math.min(stepRect.height * 0.38, 52);
-            if (center <= marker) activeIndex = index;
-            step.classList.toggle('is-complete', center < marker - 12);
-            step.classList.remove('is-active');
+        const timelineRect = timeline.getBoundingClientRect();
+        const markerY = window.innerHeight * 0.56;
+        const dots = steps.map(step => {
+            const number = step.querySelector('.timeline-number');
+            const r = number.getBoundingClientRect();
+            return r.top + r.height / 2;
         });
-        if (activeIndex >= 0 && steps[activeIndex]) {
+        const first = dots[0] ?? timelineRect.top;
+        const last = dots[dots.length - 1] ?? first;
+        const fill = Math.max(0, Math.min(last - first, markerY - first));
+        timeline.style.setProperty('--timeline-progress', fill + 'px');
+        let activeIndex = -1;
+        dots.forEach((dotY, index) => {
+            if (dotY <= markerY) activeIndex = index;
+            steps[index].classList.toggle('is-complete', dotY < markerY - 10);
+            steps[index].classList.remove('is-active');
+        });
+        if (activeIndex >= 0) {
             steps[activeIndex].classList.add('is-active');
             steps[activeIndex].classList.remove('is-complete');
         }
         ticking = false;
     };
     const requestUpdate = () => {
-        if (!ticking) {
-            ticking = true;
-            window.requestAnimationFrame(updateTimeline);
-        }
+        if (ticking) return;
+        ticking = true;
+        if (reducedMotion) updateTimeline();
+        else window.requestAnimationFrame(updateTimeline);
     };
     window.addEventListener('scroll', requestUpdate, { passive: true });
     window.addEventListener('resize', requestUpdate, { passive: true });
