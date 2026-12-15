@@ -407,3 +407,99 @@ function initAnimations() {
     window.addEventListener('resize', requestUpdate, { passive: true });
     updateTimeline();
 })();
+
+
+// Interactive hero photo badge: the satin ribbon follows the draggable card.
+(() => {
+    const stage = document.getElementById('heroBadgeStage');
+    const badge = document.getElementById('eventPhotoBadge');
+    const ribbon = document.getElementById('badgeRibbonPath');
+    const ribbonShadow = document.getElementById('badgeRibbonShadow');
+    const ribbonShine = document.getElementById('badgeRibbonShine');
+    if (!stage || !badge || !ribbon || !ribbonShadow || !ribbonShine) return;
+
+    let x = stage.clientWidth * 0.5;
+    let y = stage.clientHeight * 0.43;
+    let startX = 0;
+    let startY = 0;
+    let pointerOffsetX = 0;
+    let pointerOffsetY = 0;
+    let dragging = false;
+    let lastPointerX = x;
+    let velocityX = 0;
+
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    const drawRibbon = () => {
+        const width = stage.clientWidth;
+        const height = stage.clientHeight;
+        const anchorX = width * 0.5;
+        const anchorY = height * 0.045;
+        const endX = x;
+        const endY = y + 8;
+        const dx = endX - anchorX;
+        const dy = endY - anchorY;
+        const bend = Math.max(25, Math.abs(dx) * .2);
+        const c1x = anchorX + dx * .22 + (dragging ? velocityX * .12 : 0);
+        const c1y = anchorY + dy * .34;
+        const c2x = endX - dx * .18;
+        const c2y = endY - Math.min(55, dy * .18);
+        const d = `M ${anchorX} ${anchorY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${endX} ${endY}`;
+        [ribbonShadow, ribbon, ribbonShine].forEach(path => path.setAttribute('d', d));
+    };
+    const paintBadge = () => {
+        badge.style.left = x + 'px';
+        badge.style.top = y + 'px';
+        const tilt = dragging ? clamp((x - startX) * .11, -13, 13) : clamp(velocityX * .45, -7, 7);
+        badge.style.setProperty('--badge-rotation', tilt + 'deg');
+        drawRibbon();
+    };
+    const onPointerDown = event => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        const rect = stage.getBoundingClientRect();
+        const badgeRect = badge.getBoundingClientRect();
+        pointerOffsetX = event.clientX - (badgeRect.left + badgeRect.width / 2);
+        pointerOffsetY = event.clientY - badgeRect.top;
+        startX = x;
+        startY = y;
+        lastPointerX = event.clientX;
+        velocityX = 0;
+        dragging = true;
+        badge.classList.add('is-dragging');
+        badge.setPointerCapture(event.pointerId);
+        event.preventDefault();
+    };
+    const onPointerMove = event => {
+        if (!dragging) return;
+        const rect = stage.getBoundingClientRect();
+        const badgeWidth = badge.offsetWidth;
+        const badgeHeight = badge.offsetHeight;
+        x = clamp(event.clientX - rect.left - pointerOffsetX, badgeWidth / 2 + 8, rect.width - badgeWidth / 2 - 8);
+        y = clamp(event.clientY - rect.top - pointerOffsetY, 40, rect.height - badgeHeight - 8);
+        velocityX = event.clientX - lastPointerX;
+        lastPointerX = event.clientX;
+        paintBadge();
+        event.preventDefault();
+    };
+    const onPointerUp = () => {
+        if (!dragging) return;
+        dragging = false;
+        badge.classList.remove('is-dragging');
+        badge.style.setProperty('--badge-rotation', clamp(velocityX * .35, -5, 5) + 'deg');
+        drawRibbon();
+        window.setTimeout(() => {
+            if (!badge.isConnected || dragging) return;
+            badge.style.setProperty('--badge-rotation', '0deg');
+        }, 90);
+    };
+    badge.addEventListener('pointerdown', onPointerDown);
+    badge.addEventListener('pointermove', onPointerMove);
+    badge.addEventListener('pointerup', onPointerUp);
+    badge.addEventListener('pointercancel', onPointerUp);
+    window.addEventListener('resize', () => {
+        const rect = stage.getBoundingClientRect();
+        x = clamp(x, badge.offsetWidth / 2 + 8, rect.width - badge.offsetWidth / 2 - 8);
+        y = clamp(y, 40, rect.height - badge.offsetHeight - 8);
+        paintBadge();
+    }, { passive: true });
+    paintBadge();
+})();
