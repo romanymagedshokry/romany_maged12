@@ -282,3 +282,60 @@ a{transition:color .2s ease}
  .about-content{padding:20px}
  .glass-panel,.glass-card,.skill-category,.project-grid-card,.project-card,.design-card,.cert-item,.contact-info,.contact-form,.behance-promo{border-radius:16px!important}
 }
+
+
+/* NEW INFORMATION ARCHITECTURE — distinct editorial sections */
+.hero-section{min-height:92svh}
+.hero-wrapper{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr)!important;align-items:center!important;max-width:1120px;margin:0 auto}
+.hero-content{max-width:680px}
+.hero-subtitle{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid #e5e5ea;border-radius:99px;background:rgba(255,255,255,.7);color:#6e6e73!important;font-size:10px!important;letter-spacing:.09em!important}
+.hero-availability-dot{width:7px;height:7px;border-radius:50%;background:#30a46c;box-shadow:0 0 0 4px rgba(48,164,108,.12)}
+.hero-title{max-width:700px;margin:28px 0 18px!important}
+.hero-roles{min-height:1.8em}
+.hero-visual{display:flex;justify-content:center;align-items:center}
+.profile-glow-ring{width:clamp(260px,29vw,370px);height:clamp(320px,37vw,455px);border-radius:30px}
+.hero-tech-strip{padding-top:22px;border-top:1px solid #e5e5ea;max-width:540px}
+.projects-section{background:#fff!important}
+.projects-section .container{max-width:1180px}
+.projects-intro{max-width:600px;margin:-12px 0 34px;color:#6e6e73;font-size:1.05rem;line-height:1.8}
+.modern-projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:24px}
+.project-grid-card{display:flex;flex-direction:column;min-width:0}
+.project-cover{height:clamp(190px,24vw,280px)}
+.project-info-box{flex:1}
+.about-section{background:#f5f5f7!important}
+.about-section .about-content{max-width:1000px}
+.about-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:30px}
+.skills-section{background:#fff!important}
+.skills-section .skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.design-section{background:#f5f5f7!important}
+.design-section .behance-promo{max-width:900px;margin-inline:auto}
+.certificates-section{background:#fff!important}
+.certificates-section .certificates-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.contact-section{background:#f5f5f7!important}
+.contact-section .contact-content{max-width:1050px;margin-inline:auto}
+.section-header{max-width:100%;margin-bottom:32px}
+.section-title{display:flex;align-items:baseline;gap:14px}
+.section-title:first-letter{color:#0071e3}
+.section-line{max-width:100%;background:linear-gradient(90deg,#d2d2d7,transparent)}
+footer{padding-block:30px!important}
+@media(max-width:900px){
+ .hero-wrapper{grid-template-columns:1fr!important;text-align:center;gap:42px;padding-block:110px 60px}
+ .hero-content{margin-inline:auto}
+ .hero-subtitle{margin-inline:auto}
+ .hero-tagline,.hero-tech-strip{margin-inline:auto}
+ .cta-group{justify-content:center}
+ .hero-tech-strip{justify-content:center}
+ .hero-visual{grid-row:1}
+ .profile-glow-ring{width:min(65vw,300px);height:min(78vw,370px)}
+ .skills-section .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .modern-projects-grid,.about-list,.skills-section .skills-grid,.certificates-section .certificates-grid{grid-template-columns:1fr}
+ .hero-wrapper{gap:30px}
+ .hero-visual{grid-row:auto}
+ .hero-title{font-size:clamp(3.1rem,14vw,4.5rem)!important}
+ .hero-tech-strip{gap:9px}
+ .projects-intro{font-size:.98rem}
+ .project-cover{height:210px}
+ .section-title{gap:9px}
+}
