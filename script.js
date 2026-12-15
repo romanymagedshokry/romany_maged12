@@ -8,7 +8,7 @@ window.addEventListener('load', () => {
                 preloader.style.display = 'none';
                 initAnimations();
             }, 600); // Wait for transition to finish
-        }, 3900); // Let the dot finish drawing RM before hiding the loader
+        }, 3900); // Let the original logo draw-on animation finish
     } else {
         initAnimations();
     }
