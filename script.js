@@ -364,3 +364,41 @@ function initAnimations() {
   window.addEventListener('resize', resize, {passive: true});
   resize(); render(); build();
 })();
+
+
+// About timeline: the line fills as the section enters the viewport,
+// and each numbered point lights up when it reaches the reading position.
+(() => {
+    const timeline = document.querySelector('.about-timeline');
+    if (!timeline) return;
+    const steps = Array.from(timeline.querySelectorAll('.about-step'));
+    let ticking = false;
+    const updateTimeline = () => {
+        const rect = timeline.getBoundingClientRect();
+        const marker = window.innerHeight * 0.56;
+        const progress = Math.max(0, Math.min(1, (marker - rect.top) / rect.height));
+        timeline.style.setProperty('--timeline-progress', (progress * 100) + '%');
+        let activeIndex = -1;
+        steps.forEach((step, index) => {
+            const stepRect = step.getBoundingClientRect();
+            const center = stepRect.top + Math.min(stepRect.height * 0.38, 52);
+            if (center <= marker) activeIndex = index;
+            step.classList.toggle('is-complete', center < marker - 12);
+            step.classList.remove('is-active');
+        });
+        if (activeIndex >= 0 && steps[activeIndex]) {
+            steps[activeIndex].classList.add('is-active');
+            steps[activeIndex].classList.remove('is-complete');
+        }
+        ticking = false;
+    };
+    const requestUpdate = () => {
+        if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateTimeline);
+        }
+    };
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate, { passive: true });
+    updateTimeline();
+})();
