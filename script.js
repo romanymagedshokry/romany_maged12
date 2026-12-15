@@ -419,7 +419,7 @@ function initAnimations() {
     if (!stage || !badge || !ribbon || !ribbonShadow || !ribbonShine) return;
 
     let x = stage.clientWidth * 0.5;
-    let y = stage.clientHeight * 0.43;
+    let y = stage.clientHeight * 0.36;
     let startX = 0;
     let startY = 0;
     let pointerOffsetX = 0;
