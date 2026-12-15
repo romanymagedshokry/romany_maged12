@@ -2605,3 +2605,184 @@ body {
     .about-timeline .timeline-number::before,
     .about-timeline .timeline-copy strong { transition: none; }
 }
+
+
+/* ===== Interactive satin photo badge in the hero ===== */
+.hero-badge-stage {
+    --badge-x: 50%;
+    --badge-y: 43%;
+    position: relative;
+    width: min(100%, 470px);
+    height: clamp(390px, 43vw, 510px);
+    margin-inline: auto;
+    overflow: visible;
+    isolation: isolate;
+    touch-action: pan-y;
+}
+.badge-ribbon-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 1;
+}
+.badge-ribbon-shadow {
+    fill: none;
+    stroke: rgba(0,0,0,.48);
+    stroke-width: 31;
+    stroke-linecap: round;
+    filter: blur(5px);
+}
+.badge-ribbon-path {
+    fill: none;
+    stroke: url(#satinRibbonGradient);
+    stroke-width: 25;
+    stroke-linecap: round;
+    filter: drop-shadow(0 8px 9px rgba(0,0,0,.28));
+}
+.badge-ribbon-shine {
+    fill: none;
+    stroke: rgba(220,250,255,.7);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    opacity: .72;
+}
+.badge-anchor {
+    position: absolute;
+    z-index: 2;
+    top: 3.5%;
+    left: 50%;
+    width: 17px;
+    height: 17px;
+    border: 3px solid rgba(153,239,255,.8);
+    border-radius: 50%;
+    background: #0b1b2b;
+    box-shadow: 0 0 0 6px rgba(40,215,255,.08), 0 0 20px rgba(40,215,255,.48);
+    transform: translateX(-50%);
+}
+.event-photo-badge {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: var(--badge-y);
+    width: 218px;
+    min-height: 270px;
+    padding: 18px 17px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid rgba(133,225,255,.62);
+    border-radius: 19px;
+    background:
+        linear-gradient(145deg, rgba(20,48,76,.96), rgba(5,12,27,.98) 68%),
+        #081426;
+    box-shadow: 0 22px 48px rgba(0,0,0,.42), 0 0 32px rgba(40,215,255,.16), inset 0 1px 0 rgba(255,255,255,.22);
+    transform: translateX(-50%) rotate(var(--badge-rotation, 0deg));
+    transform-origin: 50% -24px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    will-change: left, top, transform;
+    transition: box-shadow .25s ease, border-color .25s ease;
+}
+.event-photo-badge::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 13px;
+    pointer-events: none;
+}
+.event-photo-badge:active { cursor: grabbing; }
+.event-photo-badge.is-dragging {
+    border-color: rgba(168,245,255,.95);
+    box-shadow: 0 30px 55px rgba(0,0,0,.48), 0 0 42px rgba(40,215,255,.28), inset 0 1px 0 rgba(255,255,255,.28);
+    transition: none;
+}
+.badge-top-loop {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    width: 35px;
+    height: 19px;
+    border: 5px solid #42dfff;
+    border-bottom: 0;
+    border-radius: 20px 20px 0 0;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 7px rgba(40,215,255,.42));
+}
+.badge-photo-frame {
+    width: 166px;
+    height: 166px;
+    padding: 5px;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#9af4ff,#159bd0 48%,#12365d);
+    box-shadow: 0 8px 22px rgba(0,0,0,.32), 0 0 18px rgba(40,215,255,.16);
+    pointer-events: none;
+}
+.badge-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+.badge-name {
+    margin-top: 13px;
+    color: #f4fbff;
+    font: 800 .91rem/1.2 var(--font-sans);
+    letter-spacing: .12em;
+    text-align: center;
+}
+.badge-role {
+    margin-top: 6px;
+    color: #62dff7;
+    font: 600 .57rem/1.3 var(--font-mono);
+    letter-spacing: .18em;
+}
+.badge-bottom-mark {
+    margin-top: 9px;
+    color: rgba(224,246,255,.65);
+    font: 700 .72rem/1 var(--font-mono);
+    letter-spacing: .15em;
+}
+.badge-bottom-mark span { color: #39dfff; }
+.badge-drag-hint {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: 2%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(166,205,228,.64);
+    font: 600 .58rem/1 var(--font-mono);
+    letter-spacing: .2em;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+    animation: badgeHintPulse 2.4s ease-in-out infinite;
+}
+.badge-drag-hint i { color: #4be3ff; font-size: .72rem; }
+@keyframes badgeHintPulse { 0%,100% { opacity:.48; } 50% { opacity:1; } }
+@media (max-width: 768px) {
+    .hero-badge-stage {
+        width: min(100%, 390px);
+        height: 390px;
+        margin-top: 0;
+    }
+    .event-photo-badge { width: 190px; min-height: 240px; padding: 15px 14px 12px; }
+    .badge-photo-frame { width: 142px; height: 142px; }
+    .badge-name { font-size: .8rem; }
+    .badge-role { font-size: .52rem; }
+    .badge-drag-hint { bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .badge-drag-hint { animation: none; }
+}
