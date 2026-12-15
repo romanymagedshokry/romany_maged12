@@ -8,7 +8,7 @@ window.addEventListener('load', () => {
                 preloader.style.display = 'none';
                 initAnimations();
             }, 600); // Wait for transition to finish
-        }, 1900); // Let the original wordmark reveal finish
+        }, 1650); // Let the kinetic RM wordmark entrance finish
     } else {
         initAnimations();
     }
