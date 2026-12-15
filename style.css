@@ -2492,3 +2492,27 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .animated-gradient-bg { animation: none; }
 }
+
+
+/* ===== Interactive snowfall: accumulation clears as the visitor scrolls ===== */
+#portfolio-snow-canvas {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 9990;
+}
+#portfolio-snow-drift {
+  position: fixed; left: -3vw; right: -3vw; bottom: -8px;
+  height: 0; z-index: 9989; pointer-events: none;
+  opacity: .94;
+  background:
+    radial-gradient(ellipse at 12% 100%, rgba(255,255,255,.98) 0 28%, transparent 29%),
+    radial-gradient(ellipse at 38% 110%, rgba(235,248,255,.98) 0 34%, transparent 35%),
+    radial-gradient(ellipse at 68% 105%, rgba(255,255,255,.98) 0 32%, transparent 33%),
+    radial-gradient(ellipse at 92% 110%, rgba(230,244,255,.98) 0 30%, transparent 31%),
+    linear-gradient(to top, rgba(235,247,255,.96), rgba(255,255,255,.78));
+  filter: drop-shadow(0 -5px 14px rgba(180,220,255,.18));
+  transition: height .35s ease, opacity .35s ease;
+  border-radius: 50% 50% 0 0 / 16% 18% 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  #portfolio-snow-canvas { display: none; }
+}
