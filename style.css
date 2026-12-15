@@ -75,24 +75,18 @@ body {
 }
 #preloader.fade-out { opacity: 0; visibility: hidden; }
 .loader-content { display:flex; align-items:center; justify-content:center; }
-.loader-original-logo { width:min(76vw,360px); overflow:visible; }
+.loader-original-logo { width:min(76vw,340px); overflow:visible; }
 .loader-logo-letters, .loader-logo-period {
-    font-family:var(--font-sans); font-size:60px; font-weight:900;
+    font-family:'DM Sans', sans-serif; font-size:60px; font-weight:900;
     letter-spacing:2px; fill:transparent; stroke:var(--text-primary);
-    stroke-width:1.4; stroke-linejoin:round; stroke-linecap:round;
-    stroke-dasharray:520; stroke-dashoffset:520;
+    stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round;
+    stroke-dasharray:560; stroke-dashoffset:560;
     animation: originalLogoDraw 3.35s ease forwards, originalLogoFill .35s 3.05s ease forwards;
-    filter:drop-shadow(0 0 5px rgba(var(--accent-blue-rgb),.18));
 }
-.loader-logo-period { fill:transparent; stroke:var(--accent-blue); }
-.loader-pen-dot {
-    fill:var(--accent-blue);
-    filter:drop-shadow(0 0 8px rgba(var(--accent-blue-rgb),.95));
-}
+.loader-logo-period { stroke:var(--accent-blue); }
+.loader-pen-dot { fill:var(--accent-blue); filter:drop-shadow(0 0 7px rgba(var(--accent-blue-rgb),.9)); }
 @keyframes originalLogoDraw { to { stroke-dashoffset:0; } }
-@keyframes originalLogoFill {
-    to { fill:var(--text-primary); stroke:transparent; }
-}
+@keyframes originalLogoFill { to { fill:var(--text-primary); stroke:transparent; } }
 .loader-logo-period { animation: originalLogoDraw 3.35s ease forwards, originalPeriodFill .35s 3.05s ease forwards; }
 @keyframes originalPeriodFill { to { fill:var(--accent-blue); stroke:transparent; } }
 @media (prefers-reduced-motion: reduce) {
