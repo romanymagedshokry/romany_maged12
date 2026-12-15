@@ -96,13 +96,17 @@
 </head>
 
 <body>
-    <!-- Preloader -->
-    <div id="preloader">
+    <!-- Animated RM dot preloader -->
+    <div id="preloader" aria-label="Loading portfolio" role="status">
         <div class="loader-content">
-            <div class="loader-logo">RM<span>.</span></div>
-            <div class="loader-bar">
-                <div class="loader-progress"></div>
-            </div>
+            <svg class="rm-loader" viewBox="0 0 340 150" role="img" aria-label="A dot draws the letters R and M">
+                <path class="rm-loader-trail" d="M72 118 L72 28 Q72 22 80 22 L116 22 Q151 22 151 53 Q151 84 116 84 L72 84 M116 84 L158 118 M194 118 L194 22 L244 82 L294 22 L294 118" />
+                <circle class="rm-loader-dot" r="7">
+                    <animateMotion dur="3.15s" begin="0s" fill="freeze"
+                        path="M170,-18 Q170,14 126,14 Q82,14 72,28 L72,118 L72,28 Q72,22 80,22 L116,22 Q151,22 151,53 Q151,84 116,84 L72,84 L116,84 L158,118 L194,118 L194,22 L244,82 L294,22 L294,118" />
+                </circle>
+            </svg>
+            <span class="loader-caption">ROMANY MAGED</span>
         </div>
     </div>
     <!-- Navigation -->
