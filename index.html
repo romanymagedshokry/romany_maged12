@@ -146,9 +146,31 @@
                             <span>AI ENGINEERING</span><i></i><span>CYBERSECURITY</span><i></i><span>DATA &amp; SOFTWARE</span>
                         </div>
                     </div>
-                    <div class="hero-visual" data-aos="zoom-in" data-aos-delay="600">
-                        <div class="profile-glow-ring">
-                            <img src="profilee.jpg" alt="Romany Maged Profile" class="profile-image">
+                    <div class="hero-visual hero-ribbon-stage" data-aos="zoom-in" data-aos-delay="600">
+                        <svg class="hero-satin-ribbon" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="satin-gradient" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#1678a8"/>
+                                    <stop offset="24%" stop-color="#54d9f5"/>
+                                    <stop offset="48%" stop-color="#b9f4ff"/>
+                                    <stop offset="67%" stop-color="#35b8e5"/>
+                                    <stop offset="100%" stop-color="#12628f"/>
+                                </linearGradient>
+                                <filter id="satin-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                                </filter>
+                            </defs>
+                            <path class="satin-ribbon-shadow"></path>
+                            <path class="satin-ribbon-path"></path>
+                        </svg>
+                        <div class="hero-photo-hanger" role="group" aria-label="Draggable profile photo">
+                            <span class="hanger-loop" aria-hidden="true"></span>
+                            <div class="hanger-photo-frame">
+                                <img src="profilee.jpg" alt="Romany Maged" class="hanger-photo">
+                                <div class="hanger-caption"><span>ROMANY MAGED</span><small>CREATIVE MIND · TECH BUILDER</small></div>
+                            </div>
+                            <span class="hanger-hint" aria-hidden="true"><i class="fas fa-arrows-up-down-left-right"></i> DRAG ME</span>
                         </div>
                     </div>
                 </div>
