@@ -8,7 +8,7 @@ window.addEventListener('load', () => {
                 preloader.style.display = 'none';
                 initAnimations();
             }, 600); // Wait for transition to finish
-        }, 2200); // Allow the original RM logo entrance to finish
+        }, 3900); // Let the dot finish drawing RM before hiding the loader
     } else {
         initAnimations();
     }
