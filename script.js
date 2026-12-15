@@ -407,3 +407,93 @@ function initAnimations() {
     window.addEventListener('resize', requestUpdate, { passive: true });
     updateTimeline();
 })();
+
+
+// Draggable satin ribbon portrait in the hero.
+(() => {
+    const stage = document.querySelector('.hero-ribbon-stage');
+    const hanger = stage?.querySelector('.hero-photo-hanger');
+    const ribbon = stage?.querySelector('.satin-ribbon-path');
+    const shadow = stage?.querySelector('.satin-ribbon-shadow');
+    if (!stage || !hanger || !ribbon || !shadow) return;
+
+    let dragging = false;
+    let pointerId = null;
+    let offsetX = 0;
+    let offsetY = 0;
+    let x = 0;
+    let y = 0;
+
+    const drawRibbon = () => {
+        const stageRect = stage.getBoundingClientRect();
+        const cardRect = hanger.getBoundingClientRect();
+        const startX = stageRect.width * 0.5;
+        const startY = 5;
+        const endX = cardRect.left - stageRect.left + cardRect.width * 0.5;
+        const endY = cardRect.top - stageRect.top + 2;
+        const bend = Math.max(55, Math.abs(endY - startY) * .42);
+        const path = `M ${startX} ${startY} C ${startX} ${startY + bend}, ${endX} ${endY - bend}, ${endX} ${endY}`;
+        ribbon.setAttribute('d', path);
+        shadow.setAttribute('d', path);
+    };
+
+    const place = (nextX, nextY) => {
+        const rect = stage.getBoundingClientRect();
+        const cardWidth = hanger.offsetWidth;
+        const cardHeight = hanger.offsetHeight;
+        const minX = cardWidth * .52;
+        const maxX = rect.width - cardWidth * .52;
+        const minY = 35;
+        const maxY = Math.max(minY, rect.height - cardHeight * .82);
+        x = Math.max(minX, Math.min(maxX, nextX));
+        y = Math.max(minY, Math.min(maxY, nextY));
+        hanger.style.left = x + 'px';
+        hanger.style.top = y + 'px';
+        stage.style.setProperty('--hanger-x', x + 'px');
+        stage.style.setProperty('--hanger-y', y + 'px');
+        drawRibbon();
+    };
+
+    const initialPosition = () => {
+        const rect = stage.getBoundingClientRect();
+        place(rect.width * .56, rect.height * .47);
+    };
+
+    hanger.addEventListener('pointerdown', event => {
+        if (event.button !== undefined && event.button !== 0) return;
+        const rect = hanger.getBoundingClientRect();
+        const stageRect = stage.getBoundingClientRect();
+        dragging = true;
+        pointerId = event.pointerId;
+        offsetX = event.clientX - (rect.left - stageRect.left + rect.width / 2);
+        offsetY = event.clientY - (rect.top - stageRect.top + rect.height * .1);
+        hanger.classList.add('is-dragging');
+        hanger.setPointerCapture(pointerId);
+        event.preventDefault();
+    });
+    hanger.addEventListener('pointermove', event => {
+        if (!dragging || event.pointerId !== pointerId) return;
+        const rect = stage.getBoundingClientRect();
+        place(event.clientX - rect.left - offsetX, event.clientY - rect.top - offsetY);
+    });
+    const stopDragging = event => {
+        if (!dragging || (event && event.pointerId !== pointerId)) return;
+        dragging = false;
+        pointerId = null;
+        hanger.classList.remove('is-dragging');
+    };
+    hanger.addEventListener('pointerup', stopDragging);
+    hanger.addEventListener('pointercancel', stopDragging);
+    window.addEventListener('resize', () => {
+        const rect = stage.getBoundingClientRect();
+        place(Math.min(x || rect.width * .56, rect.width - hanger.offsetWidth * .52), y || rect.height * .47);
+    }, { passive: true });
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initialPosition, { once: true });
+    } else {
+        requestAnimationFrame(initialPosition);
+    }
+    if (hanger.querySelector('img')) {
+        hanger.querySelector('img').addEventListener('load', drawRibbon, { once: true });
+    }
+})();
