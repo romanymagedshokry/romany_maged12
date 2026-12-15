@@ -292,3 +292,75 @@ function initAnimations() {
 }
 
 
+
+
+// ===== Portfolio snowfall with scroll-to-clear snow accumulation =====
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (document.getElementById('portfolio-snow-canvas')) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'portfolio-snow-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  const drift = document.createElement('div');
+  drift.id = 'portfolio-snow-drift';
+  drift.setAttribute('aria-hidden', 'true');
+  document.body.append(canvas, drift);
+
+  const ctx = canvas.getContext('2d');
+  let width = 0, height = 0, flakes = [], accumulated = 0, lastScroll = window.scrollY;
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  const flakeCount = isMobile ? 65 : 115;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth; height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    flakes = Array.from({length: flakeCount}, () => ({
+      x: Math.random() * width, y: Math.random() * height,
+      r: 1 + Math.random() * 2.8, speed: .45 + Math.random() * 1.35,
+      drift: (Math.random() - .5) * .65, phase: Math.random() * Math.PI * 2,
+      alpha: .45 + Math.random() * .5
+    }));
+  }
+  function render() {
+    ctx.clearRect(0, 0, width, height);
+    for (const f of flakes) {
+      f.phase += .008;
+      f.x += f.drift + Math.sin(f.phase) * .28;
+      f.y += f.speed;
+      if (f.y > height + 8) { f.y = -8; f.x = Math.random() * width; }
+      if (f.x < -8) f.x = width + 8;
+      if (f.x > width + 8) f.x = -8;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.alpha + ')';
+      ctx.shadowBlur = 7; ctx.shadowColor = 'rgba(210,235,255,.8)';
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(render);
+  }
+  function updateDrift() {
+    const ratio = Math.min(1, accumulated / 100);
+    drift.style.height = (ratio * 76) + 'px';
+    drift.style.opacity = ratio > .02 ? '.94' : '0';
+  }
+  window.addEventListener('scroll', () => {
+    const moved = Math.abs(window.scrollY - lastScroll);
+    lastScroll = window.scrollY;
+    accumulated = Math.max(0, accumulated - moved * 1.8);
+    updateDrift();
+  }, {passive: true});
+  // Snow builds gradually; scrolling across the page sweeps it away from the bottom.
+  const build = () => {
+    accumulated = Math.min(100, accumulated + .12);
+    updateDrift();
+    window.setTimeout(build, 180);
+  };
+  window.addEventListener('resize', resize, {passive: true});
+  resize(); render(); build();
+})();
