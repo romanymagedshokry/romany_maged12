@@ -147,8 +147,32 @@
                         </div>
                     </div>
                     <div class="hero-visual" data-aos="zoom-in" data-aos-delay="600">
-                        <div class="profile-glow-ring">
-                            <img src="profilee.jpg" alt="Romany Maged Profile" class="profile-image">
+                        <div class="hero-badge-stage" id="heroBadgeStage">
+                            <svg class="badge-ribbon-svg" id="badgeRibbonSvg" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="satinRibbonGradient" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#087eaa"/>
+                                        <stop offset="24%" stop-color="#42e6ff"/>
+                                        <stop offset="48%" stop-color="#a8f5ff"/>
+                                        <stop offset="70%" stop-color="#24b9e8"/>
+                                        <stop offset="100%" stop-color="#075b91"/>
+                                    </linearGradient>
+                                </defs>
+                                <path id="badgeRibbonShadow" class="badge-ribbon-shadow"></path>
+                                <path id="badgeRibbonPath" class="badge-ribbon-path"></path>
+                                <path id="badgeRibbonShine" class="badge-ribbon-shine"></path>
+                            </svg>
+                            <div class="badge-anchor" aria-hidden="true"></div>
+                            <div class="event-photo-badge" id="eventPhotoBadge" role="img" aria-label="Draggable photo badge. Drag to move the badge and ribbon.">
+                                <div class="badge-top-loop" aria-hidden="true"></div>
+                                <div class="badge-photo-frame">
+                                    <img src="profilee.jpg" alt="Romany Maged" class="badge-photo">
+                                </div>
+                                <div class="badge-name">ROMANY MAGED</div>
+                                <div class="badge-role">CREATIVE • TECH</div>
+                                <div class="badge-bottom-mark" aria-hidden="true">RM<span>.</span></div>
+                            </div>
+                            <div class="badge-drag-hint" aria-hidden="true"><i class="fas fa-hand-pointer"></i> DRAG ME</div>
                         </div>
                     </div>
                 </div>
