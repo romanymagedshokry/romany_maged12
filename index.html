@@ -99,11 +99,14 @@
     <!-- Animated RM dot preloader -->
     <div id="preloader" aria-label="Loading portfolio" role="status">
         <div class="loader-content">
-            <span class="loader-drop-dot" aria-hidden="true"></span>
+            <svg class="loader-drawing" viewBox="0 0 220 100" aria-hidden="true">
+                <path class="loader-draw-path" d="M24 82 V18 H52 C72 18 78 31 78 43 C78 56 68 64 52 64 H24 M52 64 L82 82 M104 82 V18 L148 62 L192 18 V82" />
+                <circle class="loader-draw-dot" r="4">
+                    <animateMotion dur="3.2s" begin="0s" fill="freeze"
+                        path="M110,-12 C110,5 58,5 24,18 L24,82 L24,18 H52 C72,18 78,31 78,43 C78,56 68,64 52,64 H24 L52,64 L82,82 L104,82 L104,18 L148,62 L192,18 L192,82" />
+                </circle>
+            </svg>
             <div class="loader-logo">RM<span>.</span></div>
-            <div class="loader-bar">
-                <div class="loader-progress"></div>
-            </div>
         </div>
     </div>
     <!-- Navigation -->
