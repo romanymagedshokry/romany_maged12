@@ -407,3 +407,82 @@ function initAnimations() {
     window.addEventListener('resize', requestUpdate, { passive: true });
     updateTimeline();
 })();
+
+
+// Draggable hero lanyard: the satin ribbon endpoints follow the photo badge.
+(() => {
+    const stage = document.getElementById('hero-lanyard');
+    const badge = document.getElementById('draggable-profile');
+    if (!stage || !badge) return;
+    const ribbon = stage.querySelector('.lanyard-ribbon');
+    const mainPath = stage.querySelector('.lanyard-ribbon-main');
+    const shadowPath = stage.querySelector('.lanyard-ribbon-shadow');
+    let drag = null;
+    let x = 0, y = 0;
+
+    const drawRibbon = () => {
+        const w = stage.clientWidth;
+        const anchorX = w / 2;
+        const anchorY = 10;
+        const cardWidth = badge.offsetWidth;
+        const cardTop = badge.offsetTop + y;
+        const cardLeft = (w - cardWidth) / 2 + x;
+        const endY = cardTop + 7;
+        const leftEnd = cardLeft + 24;
+        const rightEnd = cardLeft + cardWidth - 24;
+        const sway = x * .18;
+        const left = `M ${anchorX - 7} ${anchorY} C ${anchorX - 25 + sway} ${anchorY + 55}, ${leftEnd - 32 + sway} ${endY - 52}, ${leftEnd} ${endY}`;
+        const right = `M ${anchorX + 7} ${anchorY} C ${anchorX + 25 + sway} ${anchorY + 55}, ${rightEnd + 32 + sway} ${endY - 52}, ${rightEnd} ${endY}`;
+        const d = left + ' ' + right;
+        mainPath.setAttribute('d', d);
+        shadowPath.setAttribute('d', d);
+        ribbon.setAttribute('viewBox', `0 0 ${w} ${stage.clientHeight}`);
+    };
+    const applyPosition = () => {
+        stage.style.setProperty('--badge-x', x + 'px');
+        stage.style.setProperty('--badge-y', y + 'px');
+        drawRibbon();
+    };
+    badge.addEventListener('pointerdown', event => {
+        if (event.button !== undefined && event.button !== 0) return;
+        drag = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, x, y };
+        badge.setPointerCapture(event.pointerId);
+        badge.classList.add('is-dragging');
+        event.preventDefault();
+    });
+    badge.addEventListener('pointermove', event => {
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        const stageRect = stage.getBoundingClientRect();
+        const halfWidth = badge.offsetWidth / 2;
+        const minX = -stageRect.width / 2 + halfWidth + 8;
+        const maxX = stageRect.width / 2 - halfWidth - 8;
+        const minY = -badge.offsetTop + 12;
+        const maxY = stageRect.height - badge.offsetTop - badge.offsetHeight - 8;
+        x = Math.max(minX, Math.min(maxX, drag.x + event.clientX - drag.startX));
+        y = Math.max(minY, Math.min(maxY, drag.y + event.clientY - drag.startY));
+        applyPosition();
+    });
+    const stopDrag = event => {
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        drag = null;
+        badge.classList.remove('is-dragging');
+    };
+    badge.addEventListener('pointerup', stopDrag);
+    badge.addEventListener('pointercancel', stopDrag);
+    window.addEventListener('resize', applyPosition, { passive: true });
+    badge.addEventListener('keydown', event => {
+        const step = event.shiftKey ? 18 : 8;
+        if (event.key === 'ArrowLeft') x -= step;
+        else if (event.key === 'ArrowRight') x += step;
+        else if (event.key === 'ArrowUp') y -= step;
+        else if (event.key === 'ArrowDown') y += step;
+        else return;
+        event.preventDefault();
+        const maxX = stage.clientWidth / 2 - badge.offsetWidth / 2 - 8;
+        const maxY = stage.clientHeight - badge.offsetTop - badge.offsetHeight - 8;
+        x = Math.max(-maxX, Math.min(maxX, x));
+        y = Math.max(-badge.offsetTop + 12, Math.min(maxY, y));
+        applyPosition();
+    });
+    applyPosition();
+})();
