@@ -8,7 +8,7 @@ window.addEventListener('load', () => {
                 preloader.style.display = 'none';
                 initAnimations();
             }, 600); // Wait for transition to finish
-        }, 1500); // Minimum time to show the loading screen
+        }, 3600); // Let the RM drawing animation finish before hiding the loader
     } else {
         initAnimations();
     }
