@@ -428,8 +428,13 @@ function initAnimations() {
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
     const drawRibbon = () => {
         const stageRect = stage.getBoundingClientRect();
+        const svg = document.getElementById('badgeRibbonSvg');
+        if (svg) {
+            svg.setAttribute('viewBox', `0 0 ${stage.clientWidth} ${stage.clientHeight}`);
+            svg.setAttribute('preserveAspectRatio', 'none');
+        }
         const anchorX = stage.clientWidth * .5;
-        // Negative Y makes the ribbon originate above the visible viewport.
+        // The ribbon begins at the top edge of the viewport on both mobile and desktop.
         const anchorY = -stageRect.top;
         const endX = x;
         const endY = y - 48;
