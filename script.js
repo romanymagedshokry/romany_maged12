@@ -409,7 +409,7 @@ function initAnimations() {
 })();
 
 
-// Interactive hero photo badge: the satin ribbon follows the draggable card.
+// Interactive hanging ID badge: smooth swinging, toss inertia and front/back flip.
 (() => {
     const stage = document.getElementById('heroBadgeStage');
     const badge = document.getElementById('eventPhotoBadge');
@@ -418,52 +418,73 @@ function initAnimations() {
     const ribbonShine = document.getElementById('badgeRibbonShine');
     if (!stage || !badge || !ribbon || !ribbonShadow || !ribbonShine) return;
 
-    let x = stage.clientWidth * 0.5;
-    let y = stage.clientHeight * 0.36;
-    let startX = 0;
-    let startY = 0;
-    let pointerOffsetX = 0;
-    let pointerOffsetY = 0;
-    let dragging = false;
-    let lastPointerX = x;
-    let velocityX = 0;
+    let x = stage.clientWidth * .5;
+    let y = stage.clientHeight * .36;
+    let startX = x, startY = y, pointerOffsetX = 0, pointerOffsetY = 0;
+    let dragging = false, moved = false, lastX = 0, lastY = 0;
+    let velocityX = 0, velocityY = 0, raf = 0, lastMoveAt = 0;
+    let flipAngle = 0;
 
-    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
     const drawRibbon = () => {
-        const width = stage.clientWidth;
-        const height = stage.clientHeight;
-        const anchorX = width * 0.5;
-        const anchorY = height * 0.045;
+        const stageRect = stage.getBoundingClientRect();
+        const anchorX = stage.clientWidth * .5;
+        // Negative Y makes the ribbon originate above the visible viewport.
+        const anchorY = -stageRect.top;
         const endX = x;
-        const endY = y + 8;
+        const endY = stageRect.top + y - 48;
         const dx = endX - anchorX;
         const dy = endY - anchorY;
-        const bend = Math.max(25, Math.abs(dx) * .2);
-        const c1x = anchorX + dx * .22 + (dragging ? velocityX * .12 : 0);
-        const c1y = anchorY + dy * .34;
-        const c2x = endX - dx * .18;
-        const c2y = endY - Math.min(55, dy * .18);
+        const sway = clamp(dx * .24 + velocityX * 1.5, -95, 95);
+        const c1x = anchorX + sway * .35;
+        const c1y = anchorY + Math.max(35, dy * .34);
+        const c2x = endX - sway * .18;
+        const c2y = endY - Math.min(65, Math.max(18, dy * .18));
         const d = `M ${anchorX} ${anchorY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${endX} ${endY}`;
         [ribbonShadow, ribbon, ribbonShine].forEach(path => path.setAttribute('d', d));
     };
     const paintBadge = () => {
         badge.style.left = x + 'px';
         badge.style.top = y + 'px';
-        const tilt = dragging ? clamp((x - startX) * .11, -13, 13) : clamp(velocityX * .45, -7, 7);
-        badge.style.setProperty('--badge-rotation', tilt + 'deg');
+        const swing = clamp(velocityX * .22 + (x - stage.clientWidth * .5) * .035, -24, 24);
+        badge.style.setProperty('--badge-rotation', swing + 'deg');
         drawRibbon();
+    };
+    const stopInertia = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+    const animateToss = () => {
+        stopInertia();
+        const step = () => {
+            if (dragging) return;
+            velocityX *= .986;
+            velocityY = velocityY * .986 + .12;
+            x += velocityX;
+            y += velocityY;
+            const half = badge.offsetWidth / 2;
+            const maxX = stage.clientWidth - half - 5;
+            if (x < half || x > maxX) { x = clamp(x, half, maxX); velocityX *= -.58; }
+            const maxY = stage.clientHeight - badge.offsetHeight - 8;
+            if (y > maxY) { y = maxY; velocityY *= -.42; }
+            y = Math.max(22, y);
+            flipAngle += velocityX * .55;
+            if (Math.abs(flipAngle) > 135) {
+                badge.classList.toggle('is-flipped');
+                flipAngle = 0;
+            }
+            paintBadge();
+            if (Math.abs(velocityX) + Math.abs(velocityY) > .45) raf = requestAnimationFrame(step);
+            else { velocityX = 0; velocityY = 0; paintBadge(); }
+        };
+        raf = requestAnimationFrame(step);
     };
     const onPointerDown = event => {
         if (event.pointerType === 'mouse' && event.button !== 0) return;
+        stopInertia();
         const rect = stage.getBoundingClientRect();
-        const badgeRect = badge.getBoundingClientRect();
-        pointerOffsetX = event.clientX - (badgeRect.left + badgeRect.width / 2);
-        pointerOffsetY = event.clientY - badgeRect.top;
-        startX = x;
-        startY = y;
-        lastPointerX = event.clientX;
-        velocityX = 0;
-        dragging = true;
+        const cardRect = badge.getBoundingClientRect();
+        pointerOffsetX = event.clientX - (cardRect.left + cardRect.width / 2);
+        pointerOffsetY = event.clientY - cardRect.top;
+        startX = x; startY = y; lastX = event.clientX; lastY = event.clientY;
+        velocityX = 0; velocityY = 0; moved = false; dragging = true; lastMoveAt = performance.now();
         badge.classList.add('is-dragging');
         badge.setPointerCapture(event.pointerId);
         event.preventDefault();
@@ -471,12 +492,14 @@ function initAnimations() {
     const onPointerMove = event => {
         if (!dragging) return;
         const rect = stage.getBoundingClientRect();
-        const badgeWidth = badge.offsetWidth;
-        const badgeHeight = badge.offsetHeight;
-        x = clamp(event.clientX - rect.left - pointerOffsetX, badgeWidth / 2 + 8, rect.width - badgeWidth / 2 - 8);
-        y = clamp(event.clientY - rect.top - pointerOffsetY, 40, rect.height - badgeHeight - 8);
-        velocityX = event.clientX - lastPointerX;
-        lastPointerX = event.clientX;
+        const now = performance.now();
+        const dt = Math.max(8, now - lastMoveAt);
+        const nextX = clamp(event.clientX - rect.left - pointerOffsetX, badge.offsetWidth / 2 + 5, rect.width - badge.offsetWidth / 2 - 5);
+        const nextY = clamp(event.clientY - rect.top - pointerOffsetY, 24, rect.height - badge.offsetHeight - 8);
+        velocityX = (event.clientX - lastX) * (16 / dt);
+        velocityY = (event.clientY - lastY) * (16 / dt);
+        if (Math.abs(nextX - startX) + Math.abs(nextY - startY) > 7) moved = true;
+        x = nextX; y = nextY; lastX = event.clientX; lastY = event.clientY; lastMoveAt = now;
         paintBadge();
         event.preventDefault();
     };
@@ -484,21 +507,24 @@ function initAnimations() {
         if (!dragging) return;
         dragging = false;
         badge.classList.remove('is-dragging');
-        badge.style.setProperty('--badge-rotation', clamp(velocityX * .35, -5, 5) + 'deg');
-        drawRibbon();
-        window.setTimeout(() => {
-            if (!badge.isConnected || dragging) return;
-            badge.style.setProperty('--badge-rotation', '0deg');
-        }, 90);
+        if (moved) {
+            velocityX = clamp(velocityX * 1.65, -22, 22);
+            velocityY = clamp(velocityY * 1.45, -18, 18);
+            if (Math.abs(velocityX) > 5.5) badge.classList.toggle('is-flipped');
+            animateToss();
+        } else {
+            badge.classList.toggle('is-flipped');
+            velocityX = 0; velocityY = 0; paintBadge();
+        }
     };
     badge.addEventListener('pointerdown', onPointerDown);
     badge.addEventListener('pointermove', onPointerMove);
     badge.addEventListener('pointerup', onPointerUp);
     badge.addEventListener('pointercancel', onPointerUp);
+    window.addEventListener('scroll', drawRibbon, { passive: true });
     window.addEventListener('resize', () => {
-        const rect = stage.getBoundingClientRect();
-        x = clamp(x, badge.offsetWidth / 2 + 8, rect.width - badge.offsetWidth / 2 - 8);
-        y = clamp(y, 40, rect.height - badge.offsetHeight - 8);
+        x = clamp(x, badge.offsetWidth / 2 + 5, stage.clientWidth - badge.offsetWidth / 2 - 5);
+        y = clamp(y, 24, stage.clientHeight - badge.offsetHeight - 8);
         paintBadge();
     }, { passive: true });
     paintBadge();
