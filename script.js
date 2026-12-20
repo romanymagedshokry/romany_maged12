@@ -432,7 +432,7 @@ function initAnimations() {
         // Negative Y makes the ribbon originate above the visible viewport.
         const anchorY = -stageRect.top;
         const endX = x;
-        const endY = stageRect.top + y - 48;
+        const endY = y - 48;
         const dx = endX - anchorX;
         const dy = endY - anchorY;
         const sway = clamp(dx * .24 + velocityX * 1.5, -95, 95);
