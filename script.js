@@ -441,10 +441,10 @@ function initAnimations() {
         const dx = endX - anchorX;
         const dy = endY - anchorY;
         const sway = clamp(dx * .24 + velocityX * 1.5, -95, 95);
-        const c1x = anchorX + sway * .35;
-        const c1y = anchorY + Math.max(35, dy * .34);
-        const c2x = endX - sway * .18;
-        const c2y = endY - Math.min(65, Math.max(18, dy * .18));
+        const c1x = anchorX + sway * .12;
+        const c1y = anchorY + Math.max(25, dy * .42);
+        const c2x = endX - sway * .08;
+        const c2y = endY - Math.min(42, Math.max(12, dy * .14));
         const d = `M ${anchorX} ${anchorY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${endX} ${endY}`;
         [ribbonShadow, ribbon, ribbonShine].forEach(path => path.setAttribute('d', d));
     };
