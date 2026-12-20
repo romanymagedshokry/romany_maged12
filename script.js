@@ -419,7 +419,7 @@ function initAnimations() {
     if (!stage || !badge || !ribbon || !ribbonShadow || !ribbonShine) return;
 
     let x = stage.clientWidth * .5;
-    let y = stage.clientHeight * .36;
+    let y = Math.max(24, Math.min(stage.clientHeight * .30, stage.clientHeight - badge.offsetHeight - 8));
     let startX = x, startY = y, pointerOffsetX = 0, pointerOffsetY = 0;
     let dragging = false, moved = false, lastX = 0, lastY = 0;
     let velocityX = 0, velocityY = 0, raf = 0, lastMoveAt = 0;
