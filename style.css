@@ -2641,3 +2641,10 @@ body {
 /* Use the native Apple system typeface throughout the site. */
 :root{--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif}
 body,body :where(h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select,label,li,span,strong,em,small,blockquote){font-family:var(--font-sans)!important}
+
+
+/* Hamo El Morshdy playlist links */
+.music-track-list { max-height: 42vh; overflow-y: auto; overscroll-behavior: contain; }
+.music-track-list .music-track { text-decoration: none; }
+.music-track-list .music-track:focus-visible { outline: 2px solid #63b8ff; outline-offset: 2px; }
+.music-playlist-foot { line-height: 1.5; }
