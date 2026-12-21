@@ -806,73 +806,85 @@ wrapper.addEventListener("touchend", () => {
     <script src="script.js"></script>
 
 
-    <!-- Hamo El Morshdy background audio player -->
+    <!-- Hamo El Morshdy official embedded playlist -->
     <div class="site-music" id="siteMusic">
-      <section class="music-playlist" id="musicPlaylist" aria-label="Background music player" hidden>
+      <section class="music-playlist" id="musicPlaylist" aria-label="Hamo El Morshdy music player" hidden>
         <div class="music-playlist-head">
           <div class="music-playlist-brand">
             <span class="music-brand-mark"><i class="fa-solid fa-music" aria-hidden="true"></i></span>
-            <span><strong>Hamo El Morshdy</strong><small>Romany's music corner</small></span>
+            <span><strong>Hamo El Morshdy</strong><small>Official music playlist</small></span>
           </div>
           <button class="music-close" id="musicPlaylistClose" type="button" aria-label="Close player"><i class="fa-solid fa-xmark"></i></button>
         </div>
-        <div class="music-now-playing"><span class="music-live-dot"></span><span id="musicNowPlayingText">Ready to play</span></div>
-        <div class="music-track-list">
-          <button type="button" class="music-track is-selected" id="musicTrack">
-            <span class="music-track-art"><i class="fa-solid fa-music"></i></span>
-            <span class="music-track-info"><strong>Hamo El Morshdy</strong><small>Background track</small></span>
-            <span class="music-track-state"><i class="fa-solid fa-circle-check"></i></span>
+        <div class="music-now-playing"><span class="music-live-dot"></span><span id="musicNowPlayingText">Choose a song to play</span></div>
+        <div class="music-track-list" id="musicTrackList">
+          <button type="button" class="music-track is-selected" data-video="p7VfrreAOJ8" data-title="اركب الدبابة اركب الحصان">
+            <span class="music-track-art"><i class="fa-solid fa-music"></i></span><span class="music-track-info"><strong>اركب الدبابة اركب الحصان</strong><small>Hamo El Morshdy</small></span><span class="music-track-state"><i class="fa-solid fa-play"></i></span>
+          </button>
+          <button type="button" class="music-track" data-video="6R3r4Gl6Zhc" data-title="الشباب نباره">
+            <span class="music-track-art"><i class="fa-solid fa-music"></i></span><span class="music-track-info"><strong>الشباب نباره</strong><small>Hamo El Morshdy</small></span><span class="music-track-state"><i class="fa-solid fa-play"></i></span>
+          </button>
+          <button type="button" class="music-track" data-video="OYDzwg6qoww" data-title="الصدارة بيتي">
+            <span class="music-track-art"><i class="fa-solid fa-music"></i></span><span class="music-track-info"><strong>الصدارة بيتي</strong><small>Hamo El Morshdy</small></span><span class="music-track-state"><i class="fa-solid fa-play"></i></span>
+          </button>
+          <button type="button" class="music-track" data-video="h-n52_clpNk" data-title="من تاني خدت الساحة">
+            <span class="music-track-art"><i class="fa-solid fa-music"></i></span><span class="music-track-info"><strong>من تاني خدت الساحة</strong><small>Hamo El Morshdy</small></span><span class="music-track-state"><i class="fa-solid fa-play"></i></span>
           </button>
         </div>
-        <div class="music-player-actions">
-          <button type="button" id="musicPlayPause" class="music-player-button"><i class="fa-solid fa-play"></i><span>Play</span></button>
-          <span class="music-player-hint">Music plays here on the portfolio</span>
+        <div class="music-embed-wrap">
+          <iframe id="musicYoutubePlayer" title="Hamo El Morshdy official music player" src="https://www.youtube-nocookie.com/embed/p7VfrreAOJ8?enablejsapi=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
+        <div class="music-player-actions"><span class="music-player-hint">Playback stays inside this portfolio</span></div>
       </section>
       <button type="button" class="site-music-toggle" id="siteMusicToggle" aria-label="Open music player" aria-expanded="false" aria-controls="musicPlaylist" title="Background music">
         <i class="fa-solid fa-music" id="siteMusicIcon" aria-hidden="true"></i>
         <span class="music-pulse" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
-      <audio id="siteBackgroundAudio" src="song-hamo.mp3" preload="metadata" loop></audio>
     </div>
+    <style>
+      .music-embed-wrap{position:relative;width:100%;aspect-ratio:16/9;margin-top:14px;overflow:hidden;border-radius:12px;background:#050508}
+      .music-embed-wrap iframe{width:100%;height:100%;border:0;display:block}
+      .music-track{width:100%;text-align:left;cursor:pointer}
+      .music-track.is-selected{border-color:var(--accent-blue,#00d9ff)}
+      .music-track-info strong{display:block}
+      .music-track-info small{display:block}
+    </style>
     <script>
     (() => {
       const root = document.getElementById('siteMusic');
-      const audio = document.getElementById('siteBackgroundAudio');
       const toggle = document.getElementById('siteMusicToggle');
       const icon = document.getElementById('siteMusicIcon');
       const playlist = document.getElementById('musicPlaylist');
       const close = document.getElementById('musicPlaylistClose');
-      const playPause = document.getElementById('musicPlayPause');
+      const player = document.getElementById('musicYoutubePlayer');
       const nowPlaying = document.getElementById('musicNowPlayingText');
-      if (!root || !audio || !toggle || !playlist || !close || !playPause) return;
+      const tracks = [...document.querySelectorAll('#musicTrackList .music-track')];
+      if (!root || !toggle || !playlist || !close || !player || !nowPlaying) return;
       const setPanel = open => {
         playlist.hidden = !open;
         toggle.setAttribute('aria-expanded', String(open));
         toggle.setAttribute('aria-label', open ? 'Close music player' : 'Open music player');
         toggle.classList.toggle('playlist-open', open);
       };
-      const update = () => {
-        const playing = !audio.paused;
-        toggle.classList.toggle('is-playing', playing);
-        icon.className = playing ? 'fa-solid fa-pause' : 'fa-solid fa-music';
-        playPause.innerHTML = '<i class="fa-solid ' + (playing ? 'fa-pause' : 'fa-play') + '"></i><span>' + (playing ? 'Pause' : 'Play') + '</span>';
-        nowPlaying.textContent = playing ? 'Now playing on your portfolio' : 'Hamo El Morshdy — ready to play';
+      const selectTrack = (track, autoplay = true) => {
+        const video = track.dataset.video;
+        const title = track.dataset.title;
+        tracks.forEach(item => {
+          const selected = item === track;
+          item.classList.toggle('is-selected', selected);
+          const state = item.querySelector('.music-track-state i');
+          if (state) state.className = selected ? 'fa-solid fa-volume-high' : 'fa-solid fa-play';
+        });
+        nowPlaying.textContent = title;
+        icon.className = 'fa-solid fa-music';
+        player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(video) + '?enablejsapi=1&playsinline=1&rel=0' + (autoplay ? '&autoplay=1' : '');
       };
       toggle.addEventListener('click', () => setPanel(playlist.hidden));
       close.addEventListener('click', () => setPanel(false));
-      playPause.addEventListener('click', async () => {
-        if (audio.paused) {
-          try { await audio.play(); } catch (error) { nowPlaying.textContent = 'Tap Play again if your browser blocked playback.'; }
-        } else audio.pause();
-        update();
-      });
-      audio.addEventListener('play', update);
-      audio.addEventListener('pause', update);
-      audio.addEventListener('ended', update);
+      tracks.forEach(track => track.addEventListener('click', () => selectTrack(track, true)));
       document.addEventListener('click', event => { if (!root.contains(event.target)) setPanel(false); });
       document.addEventListener('keydown', event => { if (event.key === 'Escape') setPanel(false); });
-      update();
+      selectTrack(tracks[0], false);
     })();
     </script>
 </body>
