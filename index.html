@@ -806,71 +806,73 @@ wrapper.addEventListener("touchend", () => {
     <script src="script.js"></script>
 
 
-    <!-- Hamo El Morshdy music corner -->
+    <!-- Hamo El Morshdy background audio player -->
     <div class="site-music" id="siteMusic">
-      <section class="music-playlist" id="musicPlaylist" aria-label="Hamo El Morshdy playlist" hidden>
+      <section class="music-playlist" id="musicPlaylist" aria-label="Background music player" hidden>
         <div class="music-playlist-head">
           <div class="music-playlist-brand">
             <span class="music-brand-mark"><i class="fa-solid fa-music" aria-hidden="true"></i></span>
             <span><strong>Hamo El Morshdy</strong><small>Romany's music corner</small></span>
           </div>
-          <button class="music-close" id="musicPlaylistClose" type="button" aria-label="Close playlist"><i class="fa-solid fa-xmark"></i></button>
+          <button class="music-close" id="musicPlaylistClose" type="button" aria-label="Close player"><i class="fa-solid fa-xmark"></i></button>
         </div>
-        <div class="music-now-playing"><span class="music-live-dot"></span><span>Choose a track to listen on YouTube</span></div>
+        <div class="music-now-playing"><span class="music-live-dot"></span><span id="musicNowPlayingText">Ready to play</span></div>
         <div class="music-track-list">
-          <a class="music-track" href="https://www.youtube.com/results?search_query=%D8%AD%D9%85%D9%88+%D8%A7%D9%84%D9%85%D8%B1%D8%B4%D8%AF%D9%8A+%D8%B7%D8%A8+%D8%A8+%D8%A8%D8%AD%D8%A8%D9%83" target="_blank" rel="noopener noreferrer">
-            <span class="music-track-art"><i class="fa-solid fa-play"></i></span><span class="music-track-info"><strong>طب ب بحبك</strong><small>Hamo El Morshdy</small></span><span class="music-track-state"><i class="fa-brands fa-youtube"></i></span>
-          </a>
-          <a class="music-track" href="https://www.youtube.com/results?search_query=%D8%AD%D9%85%D9%88+%D8%A7%D9%84%D9%85%D8%B1%D8%B4%D8%AF%D9%8A+%D8%A7%D9%84%D9%88%D9%84%D8%A7+%D8%AD%D9%85%D9%88+%D8%AC%D9%87" target="_blank" rel="noopener noreferrer">
-            <span class="music-track-art music-track-art-alt"><i class="fa-solid fa-play"></i></span><span class="music-track-info"><strong>الولا حمو جه</strong><small>Hamo El Morshdy</small></span><span class="music-track-state"><i class="fa-brands fa-youtube"></i></span>
-          </a>
-          <a class="music-track" href="https://www.youtube.com/results?search_query=%D8%AD%D9%85%D9%88+%D8%A7%D9%84%D9%85%D8%B1%D8%B4%D8%AF%D9%8A+%D8%A7%D8%B1%D9%83%D8%A8+%D8%A7%D9%84%D8%AF%D8%A8%D8%A7%D8%A8%D8%A9" target="_blank" rel="noopener noreferrer">
-            <span class="music-track-art"><i class="fa-solid fa-play"></i></span><span class="music-track-info"><strong>اركب الدبابة</strong><small>Hamo El Morshdy</small></span><span class="music-track-state"><i class="fa-brands fa-youtube"></i></span>
-          </a>
-          <a class="music-track" href="https://www.youtube.com/results?search_query=%D8%AD%D9%85%D9%88+%D8%A7%D9%84%D9%85%D8%B1%D8%B4%D8%AF%D9%8A+%D8%A7%D9%84%D8%B5%D8%AF%D8%A7%D8%B1%D8%A9+%D8%A8%D9%8A%D8%AA%D9%8A" target="_blank" rel="noopener noreferrer">
-            <span class="music-track-art music-track-art-alt"><i class="fa-solid fa-play"></i></span><span class="music-track-info"><strong>الصدارة بيتي</strong><small>Hamo El Morshdy</small></span><span class="music-track-state"><i class="fa-brands fa-youtube"></i></span>
-          </a>
-          <a class="music-track" href="https://www.youtube.com/results?search_query=%D8%AD%D9%85%D9%88+%D8%A7%D9%84%D9%85%D8%B1%D8%B4%D8%AF%D9%8A+%D9%83%D9%88%D9%83%D8%A8+%D8%A7%D9%84%D9%86%D8%B3%D9%8A%D8%A7%D9%86" target="_blank" rel="noopener noreferrer">
-            <span class="music-track-art"><i class="fa-solid fa-play"></i></span><span class="music-track-info"><strong>كوكب النسيان</strong><small>Hamo El Morshdy</small></span><span class="music-track-state"><i class="fa-brands fa-youtube"></i></span>
-          </a>
-          <a class="music-track" href="https://www.youtube.com/results?search_query=%D8%AD%D9%85%D9%88+%D8%A7%D9%84%D9%85%D8%B1%D8%B4%D8%AF%D9%8A+%D8%A7%D8%AE%D9%88%D9%83+%D8%AC%D8%A7%D9%8A%D8%A8%D9%87%D8%A7+%D9%85+%D8%A7%D9%84%D8%B5%D9%81%D8%B1" target="_blank" rel="noopener noreferrer">
-            <span class="music-track-art music-track-art-alt"><i class="fa-solid fa-play"></i></span><span class="music-track-info"><strong>اخوك جايبها م الصفر</strong><small>Hamo El Morshdy</small></span><span class="music-track-state"><i class="fa-brands fa-youtube"></i></span>
-          </a>
-          <a class="music-track" href="https://www.youtube.com/results?search_query=%D8%AD%D9%85%D9%88+%D8%A7%D9%84%D9%85%D8%B1%D8%B4%D8%AF%D9%8A+%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8+%D9%86%D8%A8%D8%A7%D8%B1%D9%87" target="_blank" rel="noopener noreferrer">
-            <span class="music-track-art"><i class="fa-solid fa-play"></i></span><span class="music-track-info"><strong>الشباب نباره</strong><small>Hamo El Morshdy</small></span><span class="music-track-state"><i class="fa-brands fa-youtube"></i></span>
-          </a>
-          <a class="music-track" href="https://www.youtube.com/results?search_query=%D8%AD%D9%85%D9%88+%D8%A7%D9%84%D9%85%D8%B1%D8%B4%D8%AF%D9%8A+%D9%85%D9%86+%D8%AA%D8%A7%D9%86%D9%8A+%D8%AE%D8%AF%D8%AA+%D8%A7%D9%84%D8%B3%D8%A7%D8%AD%D9%87" target="_blank" rel="noopener noreferrer">
-            <span class="music-track-art music-track-art-alt"><i class="fa-solid fa-play"></i></span><span class="music-track-info"><strong>من تاني خدت الساحه</strong><small>Hamo El Morshdy</small></span><span class="music-track-state"><i class="fa-brands fa-youtube"></i></span>
-          </a>
+          <button type="button" class="music-track is-selected" id="musicTrack">
+            <span class="music-track-art"><i class="fa-solid fa-music"></i></span>
+            <span class="music-track-info"><strong>Hamo El Morshdy</strong><small>Background track</small></span>
+            <span class="music-track-state"><i class="fa-solid fa-circle-check"></i></span>
+          </button>
         </div>
-        <div class="music-playlist-foot"><i class="fa-brands fa-youtube"></i><span>Tracks open on YouTube; playback stays with the official platform.</span></div>
+        <div class="music-player-actions">
+          <button type="button" id="musicPlayPause" class="music-player-button"><i class="fa-solid fa-play"></i><span>Play</span></button>
+          <span class="music-player-hint">Music plays here on the portfolio</span>
+        </div>
       </section>
-      <button type="button" class="site-music-toggle" id="siteMusicToggle" aria-label="Open Hamo El Morshdy playlist" aria-expanded="false" aria-controls="musicPlaylist" title="Hamo El Morshdy playlist">
+      <button type="button" class="site-music-toggle" id="siteMusicToggle" aria-label="Open music player" aria-expanded="false" aria-controls="musicPlaylist" title="Background music">
         <i class="fa-solid fa-music" id="siteMusicIcon" aria-hidden="true"></i>
         <span class="music-pulse" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
+      <audio id="siteBackgroundAudio" src="song-hamo.mp3" preload="metadata" loop></audio>
     </div>
     <script>
     (() => {
       const root = document.getElementById('siteMusic');
+      const audio = document.getElementById('siteBackgroundAudio');
       const toggle = document.getElementById('siteMusicToggle');
+      const icon = document.getElementById('siteMusicIcon');
       const playlist = document.getElementById('musicPlaylist');
       const close = document.getElementById('musicPlaylistClose');
-      if (!root || !toggle || !playlist || !close) return;
+      const playPause = document.getElementById('musicPlayPause');
+      const nowPlaying = document.getElementById('musicNowPlayingText');
+      if (!root || !audio || !toggle || !playlist || !close || !playPause) return;
       const setPanel = open => {
         playlist.hidden = !open;
         toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Close music playlist' : 'Open Hamo El Morshdy playlist');
+        toggle.setAttribute('aria-label', open ? 'Close music player' : 'Open music player');
         toggle.classList.toggle('playlist-open', open);
+      };
+      const update = () => {
+        const playing = !audio.paused;
+        toggle.classList.toggle('is-playing', playing);
+        icon.className = playing ? 'fa-solid fa-pause' : 'fa-solid fa-music';
+        playPause.innerHTML = '<i class="fa-solid ' + (playing ? 'fa-pause' : 'fa-play') + '"></i><span>' + (playing ? 'Pause' : 'Play') + '</span>';
+        nowPlaying.textContent = playing ? 'Now playing on your portfolio' : 'Hamo El Morshdy — ready to play';
       };
       toggle.addEventListener('click', () => setPanel(playlist.hidden));
       close.addEventListener('click', () => setPanel(false));
-      document.addEventListener('click', event => {
-        if (!root.contains(event.target)) setPanel(false);
+      playPause.addEventListener('click', async () => {
+        if (audio.paused) {
+          try { await audio.play(); } catch (error) { nowPlaying.textContent = 'Tap Play again if your browser blocked playback.'; }
+        } else audio.pause();
+        update();
       });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') setPanel(false);
-      });
+      audio.addEventListener('play', update);
+      audio.addEventListener('pause', update);
+      audio.addEventListener('ended', update);
+      document.addEventListener('click', event => { if (!root.contains(event.target)) setPanel(false); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') setPanel(false); });
+      update();
     })();
     </script>
 </body>
