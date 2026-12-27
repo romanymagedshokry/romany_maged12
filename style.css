@@ -2648,3 +2648,47 @@ body,body :where(h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select,label,li,spa
 .music-track-list .music-track { text-decoration: none; }
 .music-track-list .music-track:focus-visible { outline: 2px solid #63b8ff; outline-offset: 2px; }
 .music-playlist-foot { line-height: 1.5; }
+
+/* ===== RM LOGO COLOR SYSTEM — midnight navy, white and electric cyan ===== */
+:root {
+  --bg-dark: #070d18;
+  --bg-surface: rgba(10, 20, 35, .76);
+  --text-primary: #f7fbff;
+  --text-secondary: #a8b8c9;
+  --accent-blue: #00c9f2;
+  --accent-blue-rgb: 0, 201, 242;
+  --accent-purple: #398ca7;
+  --accent-purple-rgb: 57, 140, 167;
+  --gradient-primary: linear-gradient(135deg, #ffffff 0%, #00c9f2 58%, #78e6ff 100%);
+  --glass-bg: rgba(10, 25, 43, .46);
+  --glass-border: rgba(0, 201, 242, .13);
+  --glass-shadow: 0 12px 40px rgba(0, 0, 0, .38);
+}
+html, body { background-color: var(--bg-dark); }
+body { color: var(--text-primary); }
+::selection { background: rgba(0, 201, 242, .28); color: #fff; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #00c9f2, #176b88); }
+::-webkit-scrollbar-thumb:hover { background: #78e6ff; }
+.gradient-text, .hero-title .gradient-text { background-image: var(--gradient-primary) !important; }
+.navbar { border-bottom-color: rgba(0, 201, 242, .12); }
+.brand span, .badge-back-logo span, .footer-logo span { color: #00c9f2 !important; }
+.nav-link:hover, .nav-link.active { color: #00c9f2 !important; }
+.btn-primary { background: linear-gradient(135deg, #00c9f2, #087b9d) !important; color: #06111e !important; border-color: rgba(0, 201, 242, .72) !important; }
+.btn-primary:hover { box-shadow: 0 12px 30px rgba(0, 201, 242, .24) !important; }
+.btn-secondary:hover { border-color: #00c9f2 !important; color: #78e6ff !important; }
+.section-line { background: linear-gradient(90deg, #00c9f2, transparent) !important; }
+.glass-panel, .glass-card, .skill-category { border-color: rgba(0, 201, 242, .12) !important; }
+.glass-card:hover, .skill-category:hover { border-color: rgba(0, 201, 242, .4) !important; box-shadow: 0 16px 42px rgba(0, 0, 0, .34), 0 0 24px rgba(0, 201, 242, .07) !important; }
+.category-icon.blue, .category-icon.purple { background: rgba(0, 201, 242, .12) !important; color: #00c9f2 !important; }
+.progress { background: linear-gradient(90deg, #087b9d, #00c9f2) !important; }
+.progress-percent, .timeline-number { color: #00c9f2 !important; }
+.about-timeline::before { background: rgba(0, 201, 242, .2) !important; }
+.about-timeline::after { background: linear-gradient(180deg, #00c9f2, #78e6ff) !important; }
+.timeline-number { border-color: rgba(0, 201, 242, .45) !important; background: #091522 !important; }
+.tag:hover, .tag.active { border-color: rgba(0, 201, 242, .55) !important; color: #78e6ff !important; }
+.event-photo-badge { filter: drop-shadow(0 20px 34px rgba(0, 0, 0, .42)); }
+.badge-back { background: radial-gradient(circle at 50% 35%, #12263b, #070d18 72%) !important; border-color: rgba(0, 201, 242, .3) !important; }
+.badge-back-logo span { text-shadow: 0 0 22px rgba(0, 201, 242, .45); }
+.hero-section { background-color: #070d18; }
+.hero-tech-strip span { color: #9bb8c9; }
+a:focus-visible, button:focus-visible { outline: 2px solid #00c9f2 !important; outline-offset: 4px; }
